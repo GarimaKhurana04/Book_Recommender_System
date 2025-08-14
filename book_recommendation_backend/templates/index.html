@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Recommendation System</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        font-family: "Arial", sans-serif;
+      }
+      .card {
+        transition: transform 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .navbar-brand {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .book-image {
+        height: 300px;
+        object-fit: cover;
+      }
+      .rating-badge {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">📚 Book Recommender</a>
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="/">Popular Books</a>
+          <a class="nav-link" href="/recommend">Get Recommendations</a>
+          <a class="nav-link" href="/books">Browse Books</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-12 text-center mb-4">
+          <h1 class="text-white">Most Popular Books</h1>
+          <p class="text-white-50">
+            Discover the most highly rated books by our community
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        {% for i in range(book_name|length) %}
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card h-100">
+            <img
+              src="{{ image[i] }}"
+              class="card-img-top book-image"
+              alt="{{ book_name[i] }}"
+              onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'"
+            />
+            <div class="card-body d-flex flex-column">
+              <h6 class="card-title">{{ book_name[i] }}</h6>
+              <p class="card-text text-muted small">by {{ author[i] }}</p>
+              <div class="mt-auto">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge rating-badge text-white"
+                    >{{ "%.1f"|format(rating[i]) }} ⭐</span
+                  >
+                  <small class="text-muted">{{ votes[i] }} votes</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+      <p>&copy; 2025 Book Recommendation System. Made with ❤️</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
